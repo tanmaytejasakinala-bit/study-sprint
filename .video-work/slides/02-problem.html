@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family:"Inter"; src:url("../../public/fonts/inter-latin.woff2") format("woff2"); font-weight:100 900; }
+@font-face { font-family:"Geist Mono"; src:url("../../public/fonts/geist-mono-latin.woff2") format("woff2"); font-weight:100 900; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; }
+.stage { position:absolute; top:0; left:0; width:1280px; height:720px; transform-origin:top left; transform:scale(var(--s,1)); }
+body > * { width:1280px; height:720px; }
+body {
+  font-family:"Inter",system-ui,sans-serif; color:#e9f2ed;
+  background:
+    radial-gradient(900px 520px at 82% -10%, rgba(95,227,176,.16), transparent 60%),
+    radial-gradient(760px 480px at 8% 110%, rgba(94,234,212,.10), transparent 62%),
+    linear-gradient(155deg,#0a1d27 0%,#06141a 48%,#030a0e 100%);
+  position:relative;
+}
+body::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(160,220,210,.10) 1px, transparent 1.4px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25));
+}
+.eyebrow {
+  display:inline-flex; align-self:flex-start; align-items:center; gap:10px;
+  font-family:"Geist Mono",monospace; font-size:14px; letter-spacing:.16em; text-transform:uppercase;
+  color:#5fe3b0; padding:9px 16px; border-radius:999px;
+  border:1px solid rgba(95,227,176,.32); background:rgba(95,227,176,.07);
+}
+.eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:#5fe3b0; box-shadow:0 0 12px #5fe3b0; }
+h1,h2,h3,p { margin:0; }
+.grad { color:#5fe3b0; }
+.card {
+  background:linear-gradient(180deg,#10252d 0%,#0b1b22 100%);
+  border:1px solid #1d363f; border-radius:22px;
+  box-shadow:0 22px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.ic {
+  width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:rgba(95,227,176,.12); border:1px solid rgba(95,227,176,.28); color:#5fe3b0; flex:none;
+}
+.ic svg { width:26px; height:26px; }
+.shot { position:relative; width:1280px; height:720px; overflow:hidden; background:#030a0e; }
+.shot img { position:absolute; left:0; width:1280px; display:block; }
+.shot .scrim {
+  position:absolute; left:0; right:0; bottom:0; height:210px;
+  background:linear-gradient(180deg, rgba(3,10,14,0) 0%, rgba(3,10,14,.82) 55%, rgba(3,10,14,.97) 100%);
+}
+.caption {
+  position:absolute; left:44px; right:44px; bottom:34px; display:flex; align-items:center; gap:20px;
+}
+.capnum {
+  font-family:"Geist Mono",monospace; font-size:15px; font-weight:600; letter-spacing:.08em;
+  color:#042116; background:#5fe3b0; border-radius:10px; padding:9px 13px; flex:none;
+}
+.captitle { font-size:27px; font-weight:700; letter-spacing:-.01em; }
+.capsub { font-size:16px; color:#b9d2d6; margin-top:4px; line-height:1.4; }
+.progress-rule { position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.06); }
+</style><script>document.documentElement.style.setProperty("--s", Math.min(innerWidth/1280, innerHeight/720))</script></head><body><div class="stage">
+<section style="position:relative;padding:62px 72px;height:720px;display:flex;flex-direction:column;">
+  <div class="eyebrow">The problem</div>
+  <h2 style="font-size:54px;line-height:1.08;letter-spacing:-.03em;font-weight:800;margin-top:20px;max-width:960px;">
+    Study time is easy to spend — <span class="grad">hard to see.</span>
+  </h2>
+  <p style="font-size:20px;color:#b9d2d6;margin-top:14px;max-width:900px;line-height:1.5;">
+    Students rarely know where their hours went, which subject got the least attention, or whether they are on track for the week.
+  </p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;">
+    <div class="card" style="padding:28px;">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3 style="font-size:23px;font-weight:700;margin-top:20px;letter-spacing:-.01em;">Where did the week go?</h3>
+      <p style="font-size:16.5px;line-height:1.55;color:#b9d2d6;margin-top:10px;">Hours are scattered across notebooks and memory. Logged time and planned time never quite match.</p>
+    </div>
+    <div class="card" style="padding:28px;">
+      <div class="ic" style="background:rgba(247,200,115,.12);border-color:rgba(247,200,115,.3);color:#f7c873;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></div>
+      <h3 style="font-size:23px;font-weight:700;margin-top:20px;letter-spacing:-.01em;">Neglected subjects hide</h3>
+      <p style="font-size:16.5px;line-height:1.55;color:#b9d2d6;margin-top:10px;">The subject getting the least time — and the lowest confidence — is the one nobody notices slipping.</p>
+    </div>
+    <div class="card" style="padding:28px;">
+      <div class="ic" style="background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3);color:#c4b5fd;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      <h3 style="font-size:23px;font-weight:700;margin-top:20px;letter-spacing:-.01em;">No nudge to revise</h3>
+      <p style="font-size:16.5px;line-height:1.55;color:#b9d2d6;margin-top:10px;">Without a weekly target and timely reminders, good intentions quietly slip.</p>
+    </div>
+  </div>
+  <div style="margin-top:30px;display:flex;align-items:center;gap:16px;padding:18px 24px;border-radius:16px;border:1px dashed #2c4b55;background:rgba(11,27,34,.55);">
+    <span style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.12em;color:#5fe3b0;text-transform:uppercase;flex:none;">The task</span>
+    <span style="font-size:17.5px;color:#d3e1e3;">Build a browser-based study planner that logs sessions, spots weak subjects, and tracks progress towards a weekly study-hours goal.</span>
+  </div>
+</section>
+</div></body></html>

@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family:"Inter"; src:url("../../public/fonts/inter-latin.woff2") format("woff2"); font-weight:100 900; }
+@font-face { font-family:"Geist Mono"; src:url("../../public/fonts/geist-mono-latin.woff2") format("woff2"); font-weight:100 900; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; }
+.stage { position:absolute; top:0; left:0; width:1280px; height:720px; transform-origin:top left; transform:scale(var(--s,1)); }
+body > * { width:1280px; height:720px; }
+body {
+  font-family:"Inter",system-ui,sans-serif; color:#e9f2ed;
+  background:
+    radial-gradient(900px 520px at 82% -10%, rgba(95,227,176,.16), transparent 60%),
+    radial-gradient(760px 480px at 8% 110%, rgba(94,234,212,.10), transparent 62%),
+    linear-gradient(155deg,#0a1d27 0%,#06141a 48%,#030a0e 100%);
+  position:relative;
+}
+body::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(160,220,210,.10) 1px, transparent 1.4px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25));
+}
+.eyebrow {
+  display:inline-flex; align-self:flex-start; align-items:center; gap:10px;
+  font-family:"Geist Mono",monospace; font-size:14px; letter-spacing:.16em; text-transform:uppercase;
+  color:#5fe3b0; padding:9px 16px; border-radius:999px;
+  border:1px solid rgba(95,227,176,.32); background:rgba(95,227,176,.07);
+}
+.eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:#5fe3b0; box-shadow:0 0 12px #5fe3b0; }
+h1,h2,h3,p { margin:0; }
+.grad { color:#5fe3b0; }
+.card {
+  background:linear-gradient(180deg,#10252d 0%,#0b1b22 100%);
+  border:1px solid #1d363f; border-radius:22px;
+  box-shadow:0 22px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.ic {
+  width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:rgba(95,227,176,.12); border:1px solid rgba(95,227,176,.28); color:#5fe3b0; flex:none;
+}
+.ic svg { width:26px; height:26px; }
+.shot { position:relative; width:1280px; height:720px; overflow:hidden; background:#030a0e; }
+.shot img { position:absolute; left:0; width:1280px; display:block; }
+.shot .scrim {
+  position:absolute; left:0; right:0; bottom:0; height:210px;
+  background:linear-gradient(180deg, rgba(3,10,14,0) 0%, rgba(3,10,14,.82) 55%, rgba(3,10,14,.97) 100%);
+}
+.caption {
+  position:absolute; left:44px; right:44px; bottom:34px; display:flex; align-items:center; gap:20px;
+}
+.capnum {
+  font-family:"Geist Mono",monospace; font-size:15px; font-weight:600; letter-spacing:.08em;
+  color:#042116; background:#5fe3b0; border-radius:10px; padding:9px 13px; flex:none;
+}
+.captitle { font-size:27px; font-weight:700; letter-spacing:-.01em; }
+.capsub { font-size:16px; color:#b9d2d6; margin-top:4px; line-height:1.4; }
+.progress-rule { position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.06); }
+</style><script>document.documentElement.style.setProperty("--s", Math.min(innerWidth/1280, innerHeight/720))</script></head><body><div class="stage">
+<section style="position:relative;padding:58px 72px;height:720px;display:flex;flex-direction:column;justify-content:center;">
+  <div class="eyebrow">Under the hood</div>
+  <h2 style="font-size:50px;line-height:1.08;letter-spacing:-.03em;font-weight:800;margin-top:18px;">
+    Simple logic, <span class="grad">instant feedback.</span>
+  </h2>
+  <div style="display:flex;align-items:stretch;gap:14px;margin-top:34px;">
+    <div class="card" style="flex:1;padding:22px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5fe3b0;letter-spacing:.1em;">STEP 1</div>
+      <h3 style="font-size:20px;font-weight:700;margin-top:10px;">Log a session</h3>
+      <p style="font-size:15px;line-height:1.5;color:#b9d2d6;margin-top:8px;">Date, minutes, subject, topic and confidence are validated on the client.</p>
+    </div>
+    <div style="display:flex;align-items:center;color:#5fe3b0;font-size:22px;">→</div>
+    <div class="card" style="flex:1;padding:22px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5fe3b0;letter-spacing:.1em;">STEP 2</div>
+      <h3 style="font-size:20px;font-weight:700;margin-top:10px;">Save locally</h3>
+      <p style="font-size:15px;line-height:1.5;color:#b9d2d6;margin-top:8px;">Sessions persist in browser storage, so the week survives refreshes.</p>
+    </div>
+    <div style="display:flex;align-items:center;color:#5fe3b0;font-size:22px;">→</div>
+    <div class="card" style="flex:1;padding:22px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5fe3b0;letter-spacing:.1em;">STEP 3</div>
+      <h3 style="font-size:20px;font-weight:700;margin-top:10px;">Compute the week</h3>
+      <p style="font-size:15px;line-height:1.5;color:#b9d2d6;margin-top:8px;">Totals, per-subject minutes, confidence averages and alerts are derived live.</p>
+    </div>
+    <div style="display:flex;align-items:center;color:#5fe3b0;font-size:22px;">→</div>
+    <div class="card" style="flex:1;padding:22px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#5fe3b0;letter-spacing:.1em;">STEP 4</div>
+      <h3 style="font-size:20px;font-weight:700;margin-top:10px;">Read the signal</h3>
+      <p style="font-size:15px;line-height:1.5;color:#b9d2d6;margin-top:8px;">The ring, bar, chart and alerts update instantly with the next study move.</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px;">
+    <span style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.12em;color:#8fb0b5;text-transform:uppercase;margin-right:4px;">Built with</span>
+    <span style="padding:9px 16px;border-radius:999px;background:rgba(95,227,176,.10);border:1px solid rgba(95,227,176,.3);color:#a7f3d0;font-size:15px;font-weight:600;">Next.js 16</span>
+    <span style="padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid #2c4b55;color:#d3e1e3;font-size:15px;font-weight:600;">React 19</span>
+    <span style="padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid #2c4b55;color:#d3e1e3;font-size:15px;font-weight:600;">TypeScript</span>
+    <span style="padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid #2c4b55;color:#d3e1e3;font-size:15px;font-weight:600;">Hand-tuned CSS</span>
+    <span style="padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid #2c4b55;color:#d3e1e3;font-size:15px;font-weight:600;">21 unit tests</span>
+    <span style="padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid #2c4b55;color:#d3e1e3;font-size:15px;font-weight:600;">No backend</span>
+  </div>
+  <div style="margin-top:26px;display:flex;gap:20px;align-items:stretch;">
+    <div class="card" style="flex:1.25;padding:18px 22px;font-family:'Geist Mono',monospace;font-size:14px;line-height:1.75;color:#b9d2d6;background:#071319;">
+      <div><span style="color:#5fe3b0;">const</span> progress = weekMinutes / goalMinutes;</div>
+      <div><span style="color:#5fe3b0;">const</span> weakest = subjects.<span style="color:#7dd3fc;">sort</span>(byConfidence)[0];</div>
+      <div><span style="color:#5fe3b0;">if</span> (daysSince(weakest) &gt;= 3) alert(<span style="color:#f7c873;">"Time to revise"</span>);</div>
+    </div>
+    <p style="flex:1;font-size:17px;line-height:1.55;color:#a6c1c6;display:flex;align-items:center;">The brief asked for clear feedback and helpful reminders — StudySprint keeps every calculation in one typed, tested module.</p>
+  </div>
+</section>
+</div></body></html>

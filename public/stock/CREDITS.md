@@ -1,0 +1,5 @@
+- student-notes-desk.jpg: Photo by olkbp on Pixabay (https://pixabay.com/photos/woman-write-notepad-girl-female-792162/)
+- desk-lamp-books.jpg: Photo by stevepb on Pixabay (https://pixabay.com/photos/book-oil-lamp-spectacles-read-491033/)
+- notebook-study-table.jpg: Photo by AgnieszkaMonk on Pixabay (https://pixabay.com/photos/book-bible-text-literature-2073020/)
+- notebook-coffee-pen.jpg: Photo by freephotocc on Pixabay (https://pixabay.com/photos/notepad-coffee-pen-fountain-pen-1276779/)
+- night-study-focus.jpg: Photo by geralt on Pixabay (https://pixabay.com/photos/study-night-student-focus-desk-10163027/)

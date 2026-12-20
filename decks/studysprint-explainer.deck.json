@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "title": "StudySprint — Smart Study Planner",
+  "theme": {
+    "background": "#ffffff",
+    "surface": "#f4faf7",
+    "text": "#0b221d",
+    "muted": "#4f6d66",
+    "accent": "#0d7f5c",
+    "accent2": "#0b221d",
+    "font": "Inter",
+    "heading": "Inter Tight",
+    "style": "plain",
+    "pack": "founder",
+    "grade": "none",
+    "art": {
+      "mood": "clear, calm, focused",
+      "palette": "white and soft mint surfaces, deep emerald accents, dark green type",
+      "subjects": "StudySprint product screens and calm study-desk photos with notebooks, pens and lamps",
+      "avoid": "generic stock people posing or unrelated office scenes",
+      "grade": "none"
+    }
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "kicker": "IAIB 2026 · BUILD — EDUCATION",
+      "title": "StudySprint",
+      "subtitle": "A smart study planner that turns daily study logs into clear feedback, a weekly goal signal and the one subject to revise next.",
+      "background": "public/stock/night-study-focus.jpg",
+      "alt": "A student studying at a desk at night under a warm lamp",
+      "imageWhy": "Sets a calm night-study mood that matches the product's focus theme",
+      "credit": "Photo by geralt on Pixabay",
+      "imageFocus": [35, 50],
+      "notes": "Open by naming the brief: students often do not know where their study time goes, which subject gets the least attention, or whether they are on track for the week. StudySprint answers all three on one screen."
+    },
+    {
+      "layout": "split",
+      "kicker": "The problem",
+      "title": "Study time is easy to spend — hard to see",
+      "body": "Students rarely know where their hours went, which subject got the least attention, or whether they are on track for the week.",
+      "bullets": [
+        "Hours are scattered across notebooks and memory",
+        "Neglected subjects hide in low time and confidence",
+        "Good intentions slip without a target or nudge"
+      ],
+      "image": "public/stock/student-notes-desk.jpg",
+      "imageSide": "right",
+      "alt": "A student writing study notes by hand in a notebook at a desk",
+      "imageWhy": "Grounds the problem in the everyday act of logging study time by hand",
+      "credit": "Photo by olkbp on Pixabay",
+      "imageFocus": [50, 50],
+      "notes": "These three gaps come straight from the problem statement. The build has to make time visible, surface the weak subject and nudge revision without adding friction."
+    },
+    {
+      "layout": "statement",
+      "tone": "dark",
+      "kicker": "The solution",
+      "title": "One focus console for your week",
+      "highlight": "focus console",
+      "body": "StudySprint logs each session, turns the last seven days into clear feedback, and tells you which subject needs revision today.",
+      "background": "public/stock/notebook-coffee-pen.jpg",
+      "imageTreatment": "darken",
+      "alt": "An open study notebook, fountain pen and cup of coffee on a desk",
+      "imageWhy": "A quiet notebook-and-pen image that frames StudySprint as a personal study journal",
+      "credit": "Photo by freephotocc on Pixabay",
+      "imageFocus": [50, 50],
+      "notes": "Position StudySprint as a personal study tracker: browser-based, no account, no server. Every logged session becomes a signal for the week."
+    },
+    {
+      "layout": "features",
+      "kicker": "What it does",
+      "title": "Four views turn study logs into action",
+      "items": [
+        {
+          "icon": "clock",
+          "title": "Quick log",
+          "body": "Date, minutes, subject, topic and confidence from 1 to 5 — saved in one tap.",
+          "image": "public/stock/studysprint-quick-log.png",
+          "focus": [50, 30],
+          "alt": "StudySprint quick-log form beside the subject study-time chart"
+        },
+        {
+          "icon": "chart-bar",
+          "title": "Subject balance",
+          "body": "A colour-coded chart splits weekly minutes by subject so the neglected one stands out."
+        },
+        {
+          "icon": "bell",
+          "title": "Smart alerts",
+          "body": "Flags subjects untouched for 3 days, low confidence and the gap to your weekly target."
+        },
+        {
+          "icon": "target",
+          "title": "Weekly goal tracker",
+          "body": "A pace ring and progress bar fill toward your hours goal, with logged, goal and remaining always visible.",
+          "image": "public/stock/studysprint-dashboard.png",
+          "focus": [50, 35],
+          "alt": "StudySprint goal bar, pace ring and smart alert cards"
+        }
+      ],
+      "notes": "Walk through the four core features in the order a student meets them: log a session, see subject balance, read the alerts, then watch the weekly goal ring and bar move."
+    },
+    {
+      "layout": "steps",
+      "kicker": "How it works",
+      "title": "From one study session to a live weekly signal",
+      "items": [
+        {
+          "tag": "Log",
+          "title": "Record a session",
+          "body": "Date, minutes, subject, topic and confidence are validated on the client."
+        },
+        {
+          "tag": "Save",
+          "title": "Store it locally",
+          "body": "Sessions persist in browser storage, so the week survives refreshes."
+        },
+        {
+          "tag": "Compute",
+          "title": "Derive the week",
+          "body": "Totals, per-subject minutes, confidence averages and alerts run live."
+        },
+        {
+          "tag": "Act",
+          "title": "Read the signal",
+          "body": "The ring, bar, chart and alerts update with the next study move."
+        }
+      ],
+      "notes": "Explain the simple pipeline: typed validation, local persistence, live derivation in one tested module, and an interface that updates instantly. Built with Next.js 16, React 19 and TypeScript, with 21 unit tests."
+    },
+    {
+      "layout": "metric",
+      "kicker": "The signal in action",
+      "title": "One screen shows exactly where the week stands",
+      "stats": [
+        {
+          "value": "67%",
+          "label": "weekly pace — 6h 40m logged toward a 10h goal"
+        },
+        {
+          "value": "3",
+          "label": "subjects compared in minutes and confidence"
+        },
+        {
+          "value": "3",
+          "label": "smart alerts naming the next revision move"
+        }
+      ],
+      "body": "Sample week shown — every number recalculates the moment a session is added, edited or deleted.",
+      "ownData": true,
+      "notes": "Point to the live dashboard: the pace ring and progress bar show 67% of the 10-hour goal, the subject chart compares Maths, English and Science, and three alerts name what to revise next. The numbers shown are the app's fictional sample week."
+    },
+    {
+      "layout": "closing",
+      "tone": "dark",
+      "title": "Consistency beats cramming.",
+      "subtitle": "Log a session. Read the signal. Revise what slipped. Built for IAIB 2026 · BUILD — Education.",
+      "background": "public/stock/desk-lamp-books.jpg",
+      "alt": "A reading lamp lighting an open book and spectacles on a dark desk at night",
+      "imageWhy": "A calm, focused night-reading scene that lands the consistency message",
+      "credit": "Photo by stevepb on Pixabay",
+      "imageFocus": [50, 50],
+      "notes": "End on the product mantra. Mention it runs in the browser, keeps data private on the device, and is ready to demo live."
+    }
+  ]
+}
