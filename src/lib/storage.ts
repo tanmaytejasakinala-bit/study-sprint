@@ -4,7 +4,7 @@ import {
   parseStoredState,
   STORAGE_KEY,
   type StudyState,
-} from "./study";
+} from "./study.ts";
 
 export type LoadResult =
   | { status: "ready"; state: StudyState; persistenceError: string | null }
