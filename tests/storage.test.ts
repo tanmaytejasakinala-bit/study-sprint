@@ -81,15 +81,29 @@ test("invalid saved values do not replace valid data", () => {
     assert.equal(records.get(STORAGE_KEY), snapshot);
   });
 });
-test("explicit reset replaces corrupt data and a blocked reset preserves it", () => {
+test("explicit reset replaces corrupt data without removing the previous record first", () => {
   withStorage(records => {
     records.set(STORAGE_KEY, "bad");
-    assert.equal(resetStudyState(TODAY).status, "ready");
-    assert.notEqual(records.get(STORAGE_KEY), "bad");
-  });
-  withStorage(records => {
-    records.set(STORAGE_KEY, "bad");
-    assert.equal(resetStudyState(TODAY).status, "corrupt");
-    assert.equal(records.get(STORAGE_KEY), "bad");
+    const result = resetStudyState(TODAY);
+    assert.equal(result.status, "ready");
+    if (result.status === "ready") {
+      assert.equal(result.persistenceError, null);
+      assert.deepEqual(JSON.parse(records.get(STORAGE_KEY)!), result.state);
+    }
   }, { blockedRemove: true });
+});
+test("blocked replacement preserves the previous stored data on reset", () => {
+  withStorage(records => {
+    records.set(STORAGE_KEY, "bad");
+    const result = resetStudyState(TODAY);
+    assert.equal(result.status, "corrupt");
+    if (result.status === "corrupt") assert.match(result.message, /not removed/);
+    assert.equal(records.get(STORAGE_KEY), "bad");
+  }, { blockedWrite: true });
+  withStorage(records => {
+    const previous = JSON.stringify({ ...createSeedState(TODAY), goalHours: 7.5 });
+    records.set(STORAGE_KEY, previous);
+    assert.equal(resetStudyState(TODAY).status, "corrupt");
+    assert.equal(records.get(STORAGE_KEY), previous);
+  }, { blockedWrite: true });
 });
