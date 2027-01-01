@@ -40,7 +40,7 @@ Tests cover date math, session and goal validation, rolling summaries, subject r
 
 ## Privacy and persistence
 
-StudySprint saves sessions in browser local storage under `studysprint.state.v1`. It does not require an account or synchronize across devices. Clearing browser data or resetting the sample week can remove stored sessions. Avoid real personal identifiers in demo data, screenshots or bug reports. Browser local storage is not secure encrypted storage. If corrupted data is detected, the app reports the problem and does not automatically overwrite it; explicit reset replaces it with fictional sample records.
+StudySprint saves sessions in browser local storage under `studysprint.state.v1`. It does not require an account or synchronize across devices. Clearing browser data or resetting the sample week can remove stored sessions. Avoid real personal identifiers in demo data, screenshots or bug reports. Browser local storage is not secure encrypted storage. If corrupted data is detected, the app reports the problem and does not automatically overwrite it; explicit reset replaces it with fictional sample records only if the replacement write succeeds. A failed reset does not first delete the previous record.
 
 ## Project layout
 
@@ -53,4 +53,4 @@ StudySprint saves sessions in browser local storage under `studysprint.state.v1`
 
 ## Contribution and license status
 
-Report a reproducible problem through [GitHub issues](https://github.com/tanmaytejasakinala-bit/study-sprint/issues). Include the browser, version, expected behavior and a fictional example. For proposed changes, run tests and the production build first. The repository is publicly visible; a redistribution license has not been declared. Contact the owner before redistribution or incorporating the code elsewhere.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Report a reproducible problem through [GitHub issues](https://github.com/tanmaytejasakinala-bit/study-sprint/issues). Include the browser, version, expected behavior and a fictional example. For proposed changes, run tests and the production build first. The repository is publicly visible; a redistribution license has not been declared. Contact the owner before redistribution or incorporating the code elsewhere.

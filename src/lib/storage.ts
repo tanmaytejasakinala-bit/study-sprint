@@ -62,14 +62,16 @@ export function saveStudyState(state: StudyState): string | null {
 }
 
 export function resetStudyState(today: string): LoadResult {
+  const seeded = createSeedState(today);
   try {
-    window.localStorage.removeItem(STORAGE_KEY);
+    // Replace in one write: never remove the previous record before a save succeeds.
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+    return { status: "ready", state: seeded, persistenceError: null };
   } catch {
     return {
       status: "corrupt",
       message:
-        "This browser is blocking local storage, so StudySprint can’t reset your saved data.",
+        "StudySprint couldn’t save a replacement sample week. Your previous stored data was not removed; retry when storage is available.",
     };
   }
-  return loadStudyState(today);
 }
